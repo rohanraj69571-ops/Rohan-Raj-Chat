@@ -786,6 +786,80 @@ button.danger{background:linear-gradient(135deg,#d64c69,#a92c50)!important;borde
   .callvideos,.group-videos{grid-template-columns:1fr 1fr}
 }
 
+
+/* RR_REFERENCE_LAYOUT_V2 */
+#rrTopTabs{
+  display:flex;gap:8px;align-items:center;
+  padding:10px 12px;margin:0 0 10px;
+  background:#0c1530;border:1px solid #26385e;
+  border-radius:18px;overflow-x:auto;
+}
+#rrTopTabs .rr-tab{
+  flex:1;min-width:75px;padding:12px 8px;
+  border-radius:28px!important;background:#151f3d!important;
+  border:1px solid #29395f!important;color:#c8d3f5!important;
+}
+#rrTopTabs .rr-tab.active{
+  background:linear-gradient(120deg,#0879ed,#2859d8)!important;
+  color:white!important;box-shadow:0 4px 16px #0879ed55;
+}
+#rrChatHeader{
+  display:flex;align-items:center;gap:12px;
+  min-height:65px;padding:4px 2px 12px;
+  border-bottom:1px solid #28385d;
+}
+#rrBackBtn{
+  font-size:30px!important;padding:2px 12px!important;
+  background:transparent!important;border:0!important;
+}
+.rr-chat-avatar{
+  width:48px;height:48px;flex:none;border-radius:50%;
+  display:grid;place-items:center;font-size:20px;font-weight:bold;
+  background:linear-gradient(135deg,#6845ee,#a044ed);
+}
+.rr-chat-person{display:flex;flex-direction:column;gap:3px}
+.rr-chat-person strong{font-size:17px}
+.rr-chat-person small{color:#42d9b1}
+#rrChatHeader+#chatTitle{display:none!important}
+#mediaToolbar{
+  display:flex!important;flex-wrap:nowrap!important;
+  justify-content:space-around;gap:4px!important;
+  padding:10px 5px!important;
+}
+#mediaToolbar button{
+  display:flex;flex:1;min-width:0!important;
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;min-height:62px!important;padding:5px 2px!important;
+  border:0!important;border-radius:16px!important;
+  background:#17294b!important;
+}
+#mediaToolbar button span{font-size:20px}
+#mediaToolbar button small{font-size:10px;color:#e2e9ff}
+#rrBottomNav{
+  display:flex;position:sticky;bottom:0;z-index:50;
+  justify-content:space-around;align-items:center;
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+  margin-top:10px;background:#080f25;
+  border-top:1px solid #26395f;
+}
+#rrBottomNav button{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;gap:3px;padding:5px 2px!important;
+  background:transparent!important;border:0!important;
+  font-size:22px!important;color:#b9c8f2!important;
+}
+#rrBottomNav small{font-size:11px}
+@media(max-width:700px){
+  #rrTopTabs{margin:0 0 9px;padding:8px}
+  #rrTopTabs .rr-tab{font-size:12px;padding:11px 5px}
+  #rrBottomNav{margin-left:-8px;margin-right:-8px}
+  body.mobile-chat-open #rrTopTabs,
+  body.mobile-chat-open #rrBottomNav{display:none!important}
+  body.mobile-chat-open #rrChatHeader{display:flex!important}
+  body:not(.mobile-chat-open) #rrChatHeader{display:none!important}
+  #mediaToolbar button{min-height:58px!important}
+}
+
 </style>
 </head>
 <body>
@@ -859,6 +933,15 @@ Mera naam aur mobile number se mujhe search kiya ja sake (optional)
 
 </div>
 
+
+<!-- RR_REFERENCE_LAYOUT_V2 -->
+<nav id="rrTopTabs">
+  <button class="rr-tab active" onclick="rrShowTab('chats')">👥 Chats</button>
+  <button class="rr-tab" onclick="rrShowTab('groups')">👥 Groups</button>
+  <button class="rr-tab" onclick="rrShowTab('calls')">📞 Calls</button>
+  <button class="rr-tab" onclick="rrShowTab('profile')">👤 Profile</button>
+</nav>
+
 <div class="panel" id="topSearchPanel">
 <div style="display:flex;align-items:center;gap:8px">
 <input id="searchInput" placeholder="🔍 Search name or phone number"
@@ -875,6 +958,15 @@ style="flex:1;width:100%;border-radius:30px;background:#f1f1f1;color:#222;paddin
 </section>
 
 <section class="panel" id="chatPanel">
+
+<div id="rrChatHeader">
+  <button type="button" id="rrBackBtn" onclick="rrBackToChats()">‹</button>
+  <div class="rr-chat-avatar">RA</div>
+  <div class="rr-chat-person">
+    <strong id="rrChatName">Friend</strong>
+    <small>Private chat</small>
+  </div>
+</div>
 <h2 id="chatTitle">Chat select karein</h2>
 
 <div id="callButtons" class="hidden">
@@ -936,13 +1028,15 @@ style="flex:1;width:100%;border-radius:30px;background:#f1f1f1;color:#222;paddin
 
 </div>
 <div id="mediaToolbar" class="media-toolbar">
-<button type="button" id="cameraMediaBtn">📷</button>
-<button type="button" id="galleryMediaBtn">🖼️</button>
-<button type="button" id="attachMediaBtn">📎</button>
-<button type="button" id="voiceMediaBtn">🎙️ Voice</button>
+<button type="button" id="galleryMediaBtn"><span>▣</span><small>Gallery</small></button>
+<button type="button" id="cameraMediaBtn"><span>📷</span><small>Camera</small></button>
+<button type="button" id="rrVideoBtn"><span>🎥</span><small>Video</small></button>
+<button type="button" id="attachMediaBtn"><span>📄</span><small>Document</small></button>
+<button type="button" id="rrMoreBtn" onclick="document.getElementById('voiceMediaBtn').click()"><span>•••</span><small>Voice</small></button>
 </div>
 <input id="cameraMediaInput" type="file" accept="image/*" capture="environment" hidden>
 <input id="galleryMediaInput" type="file" accept="image/*,video/*" hidden>
+<input id="rrVideoInput" type="file" accept="video/*" hidden>
 <input id="attachMediaInput" type="file" accept="*/*" hidden>
 <div id="voicePreviewBox" class="voice-preview hidden">
 <span id="voiceStatus">Recording voice note...</span>
@@ -962,6 +1056,13 @@ style="flex:1;width:100%;border-radius:30px;background:#f1f1f1;color:#222;paddin
 </div>
 </section>
 </div>
+
+<nav id="rrBottomNav">
+  <button onclick="rrShowTab('chats')">⌂<small>Chats</small></button>
+  <button onclick="rrShowTab('groups')">♧<small>Groups</small></button>
+  <button onclick="rrShowTab('calls')">☎<small>Calls</small></button>
+  <button onclick="rrShowTab('profile')">♙<small>Profile</small></button>
+</nav>
 </div>
 <div id="status"></div>
 </main>
@@ -2779,6 +2880,66 @@ $("groupIncomingBox").classList.add("hidden");
 await cleanupCall();
 }
 });
+
+// RR reference layout navigation
+window.rrBackToChats = function(){
+  document.body.classList.remove("mobile-chat-open");
+  document.body.classList.add("mobile-list-open");
+  document.getElementById("groupChatPanel")?.classList.add("hidden");
+  document.getElementById("groupCallPanel")?.classList.add("hidden");
+};
+window.rrShowTab = function(tab){
+  document.querySelectorAll("#rrTopTabs .rr-tab").forEach(b=>b.classList.remove("active"));
+  const topButtons = document.querySelectorAll("#rrTopTabs .rr-tab");
+  const index = {chats:0,groups:1,calls:2,profile:3}[tab];
+  if(topButtons[index]) topButtons[index].classList.add("active");
+
+  const profile = document.getElementById("profilePanel");
+  const groupChat = document.getElementById("groupChatPanel");
+  const groupCall = document.getElementById("groupCallPanel");
+
+  if(tab === "chats"){
+    profile?.classList.add("hidden");
+    groupChat?.classList.add("hidden");
+    groupCall?.classList.add("hidden");
+    document.body.classList.remove("mobile-chat-open");
+    document.body.classList.add("mobile-list-open");
+  } else if(tab === "groups"){
+    profile?.classList.add("hidden");
+    groupCall?.classList.add("hidden");
+    groupChat?.classList.remove("hidden");
+    document.body.classList.add("mobile-chat-open");
+    document.body.classList.remove("mobile-list-open");
+  } else if(tab === "calls"){
+    profile?.classList.add("hidden");
+    groupChat?.classList.add("hidden");
+    groupCall?.classList.remove("hidden");
+    document.body.classList.add("mobile-chat-open");
+    document.body.classList.remove("mobile-list-open");
+  } else if(tab === "profile"){
+    groupChat?.classList.add("hidden");
+    groupCall?.classList.add("hidden");
+    profile?.classList.remove("hidden");
+    document.body.classList.remove("mobile-chat-open");
+    document.body.classList.add("mobile-list-open");
+  }
+};
+document.getElementById("rrVideoBtn")?.addEventListener("click",()=>{
+  document.getElementById("rrVideoInput")?.click();
+});
+document.getElementById("rrVideoInput")?.addEventListener("change",()=>{
+  const input=document.getElementById("rrVideoInput");
+  const file=input?.files?.[0];
+  if(file){
+    const target=document.getElementById("galleryMediaInput");
+    const transfer=new DataTransfer();
+    transfer.items.add(file);
+    target.files=transfer.files;
+    target.dispatchEvent(new Event("change"));
+  }
+  input.value="";
+});
+
 </script>
 </body>
 </html>
