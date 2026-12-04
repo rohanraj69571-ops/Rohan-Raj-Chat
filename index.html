@@ -1073,7 +1073,7 @@ import { App as CapacitorApp } from "@capacitor/app";
 import { FirebaseAuthentication } from "@capacitor-firebase/authentication";
 import{initializeApp}from"firebase/app";
 import{
-getAuth,initializeAuth,indexedDBLocalPersistence,signInWithCredential,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,
+getAuth,initializeAuth,browserLocalPersistence,signInWithCredential,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,
 createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut
 }from"firebase/auth";
 import{
@@ -1146,7 +1146,7 @@ CapacitorApp.addListener("backButton", async () => {
 });
 
 const app=initializeApp(config);
-const auth=Capacitor.isNativePlatform()?initializeAuth(app,{persistence:indexedDBLocalPersistence}):getAuth(app);
+const auth=Capacitor.isNativePlatform()?initializeAuth(app,{persistence:browserLocalPersistence}):getAuth(app);
 const db=getFirestore(app);
   const rtdb=getDatabase(app);
   let messaging = null;
