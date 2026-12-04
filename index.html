@@ -2820,8 +2820,9 @@ me=u;
 document.querySelectorAll(".loggedInMenu").forEach(item => item.classList.toggle("hidden", !u));
 $("topMenu").classList.add("hidden");
 if(u){
-setupPresence(u.uid);
 $("auth").classList.add("hidden");
+$("app").classList.remove("hidden");
+try{setupPresence(u.uid)}catch(e){$("authStatus").textContent="Presence error: "+e.message;}
 $("app").classList.remove("hidden");
 $("myEmail").textContent=u.email||"Google account";
 try{
