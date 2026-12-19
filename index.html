@@ -2870,7 +2870,7 @@ profileHeading.textContent="Profile Setup";
 $("topSearchPanel").classList.add("hidden");
 document.querySelector("#app .columns").classList.add("hidden");
 }
-}catch(e){say(e.message)}
+}catch(e){$("authStatus").textContent="AUTH OBSERVER ERROR: "+(e.code||"")+" "+e.message;say("Login observer error: "+e.message);console.error("AUTH OBSERVER ERROR",e)}
 }else{
 $("auth").classList.remove("hidden");
 $("app").classList.add("hidden");
