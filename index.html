@@ -1324,7 +1324,7 @@ const provider=new GoogleAuthProvider();
 provider.setCustomParameters({prompt:"select_account"});
 result=await signInWithPopup(auth,provider);
 }
-$("authStatus").textContent="Login successful: "+result.user.email;
+$("authStatus").textContent="Login successful: "+result.user.email+" | JS currentUser: "+(auth.currentUser?.uid||"NULL");
 }catch(e){
 $("authStatus").textContent="Login error: "+e.code+" - "+e.message;
 }
@@ -2815,7 +2815,7 @@ $("cameraBtn").textContent=track.enabled?"Camera off":"Camera on";
 }
 
 onAuthStateChanged(auth,async u=>{
-  console.log("LOGIN USER:", u?.uid);
+  console.log("LOGIN USER:", u?.uid); $("authStatus").textContent="AUTH OBSERVER: "+(u?("USER "+u.uid):"NULL USER");
 me=u;
 document.querySelectorAll(".loggedInMenu").forEach(item => item.classList.toggle("hidden", !u));
 $("topMenu").classList.add("hidden");
