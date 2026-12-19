@@ -1325,6 +1325,9 @@ provider.setCustomParameters({prompt:"select_account"});
 result=await signInWithPopup(auth,provider);
 }
 $("authStatus").textContent="Login successful: "+result.user.email+" | JS currentUser: "+(auth.currentUser?.uid||"NULL");
+$("auth").classList.add("hidden");
+$("app").classList.remove("hidden");
+$("myEmail").textContent=result.user.email||"Google account";
 }catch(e){
 $("authStatus").textContent="Login error: "+e.code+" - "+e.message;
 }
