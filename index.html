@@ -935,10 +935,10 @@ Mera naam aur mobile number se mujhe search kiya ja sake (optional)
 
 <!-- RR_REFERENCE_LAYOUT_V2 -->
 <nav id="rrTopTabs">
-  <button class="rr-tab active" onclick="rrShowTab('chats')">👥 Chats</button>
-  <button class="rr-tab" onclick="rrShowTab('groups')">👥 Groups</button>
-  <button class="rr-tab" onclick="rrShowTab('calls')">📞 Calls</button>
-  <button class="rr-tab" onclick="rrShowTab('profile')">👤 Profile</button>
+  <button type="button" class="rr-tab active" data-tab="chats">👥 Chats</button>
+  <button type="button" class="rr-tab" data-tab="groups">👥 Groups</button>
+  <button type="button" class="rr-tab" data-tab="calls">📞 Calls</button>
+  <button type="button" class="rr-tab" data-tab="profile">👤 Profile</button>
 </nav>
 
 <div class="panel" id="topSearchPanel">
@@ -1958,6 +1958,7 @@ async function searchFriends(){
 let t=$("searchInput").value.trim();
 let box=$("searchResults");
 box.innerHTML="";
+if(!me?.uid){box.textContent="Pehle login karein.";return}
 if(!t){box.textContent="Naam ya number likhein.";return}
 try{
 let p=phoneClean(t);
@@ -2923,6 +2924,12 @@ window.rrShowTab = function(tab){
     document.body.classList.add("mobile-list-open");
   }
 };
+
+["chats","groups","calls","profile"].forEach(tab=>{
+  const button = document.querySelector(`#rrTopTabs .rr-tab[ data-tab="${tab}" ]`);
+  if(button) button.addEventListener("click",()=>window.rrShowTab(tab));
+});
+
 document.getElementById("rrVideoBtn")?.addEventListener("click",()=>{
   document.getElementById("rrVideoInput")?.click();
 });
