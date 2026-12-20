@@ -2818,6 +2818,7 @@ $("cameraBtn").textContent=track.enabled?"Camera off":"Camera on";
 }
 
 onAuthStateChanged(auth,async u=>{
+  if(!u && auth.currentUser) u=auth.currentUser;
   console.log("LOGIN USER:", u?.uid); $("authStatus").textContent="AUTH OBSERVER: "+(u?("USER "+u.uid):"NULL USER");
 me=u;
 document.querySelectorAll(".loggedInMenu").forEach(item => item.classList.toggle("hidden", !u));
